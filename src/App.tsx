@@ -235,8 +235,8 @@ export default function App() {
     <div className="page">
       <header className="site-header">
         <div className="container header-inner">
-          <a className="wordmark" href="#top" aria-label="Kirby House Buyers — home">
-            Kirby <span>House Buyers</span>
+          <a className="header-logo" href="#top" aria-label="Kirby House Buyers — home">
+            <span>Kirby</span><span>House</span><span>Buyers</span>
           </a>
           <nav className="site-nav" aria-label="Main">
             <a href="#how-it-works">How it works</a>
@@ -258,6 +258,10 @@ export default function App() {
 
       <main id="top">
         <section className="hero">
+          <video className="hero-video" autoPlay muted loop playsInline poster="/hero-poster.jpg" aria-hidden="true">
+            <source src="/hero.mp4" type="video/mp4" />
+          </video>
+          <div className="hero-overlay" aria-hidden="true" />
           <div className="container hero-grid">
             <div className="hero-copy">
               <h1>Sell your house fast — for cash.</h1>
