@@ -1,3 +1,4 @@
+import { useState } from "react";
 import LeadForm from "./components/LeadForm";
 import { BRAND_NAME, CONTACT_EMAIL, PHONE_NUMBER } from "./config";
 
@@ -211,7 +212,21 @@ function SituationIcon({ kind }: { kind: SituationIconKind }) {
   );
 }
 
+const SITUATION_OPTIONS = [
+  "Facing foreclosure",
+  "Behind on payments",
+  "Inherited a house",
+  "Vacant house",
+  "Needs major repairs",
+  "Problem tenants",
+  "Going through a divorce",
+  "Need to move fast",
+  "Tired landlord",
+  "Other",
+];
+
 export default function App() {
+  const [situation, setSituation] = useState<string>("");
   const hasPhone = PHONE_NUMBER.trim() !== "";
   const hasEmail = CONTACT_EMAIL.trim() !== "";
   const year = new Date().getFullYear();
@@ -394,54 +409,108 @@ export default function App() {
           </div>
         </section>
 
-        <section className="final-cta">
-          <div className="container final-cta-inner">
-            <h2>Find out what your house is worth to us.</h2>
-            <p>
-              It takes about 2 minutes, and there&rsquo;s no obligation. You
-              decide if it works.
-            </p>
-            <p>
-              When you reach out, you talk to a real person &mdash; not a call
-              center. No pressure, no judgment, just an honest cash offer and
-              the time to decide what&rsquo;s right for you.
-            </p>
-            <a className="button button-primary button-large" href="#offer">
-              Get my cash offer
-            </a>
+        <section className="offer-section" id="get-offer">
+          <div className="container offer-grid">
+            <div className="offer-copy">
+              <h2>Get your complimentary cash offer</h2>
+              <p className="offer-intro">
+                Tell us about your house and we&rsquo;ll send you a written
+                cash offer within 24 hours. No obligation, no pressure.
+              </p>
+              <div className="offer-contact-rows">
+                {hasPhone && (
+                  <div className="offer-contact-row">
+                    <span className="offer-contact-icon" aria-hidden="true">☎</span>
+                    <div><strong>Call</strong><a href={`tel:${PHONE_NUMBER.replace(/[^+\d]/g, "")}`}>{PHONE_NUMBER}</a></div>
+                  </div>
+                )}
+                {hasEmail && (
+                  <div className="offer-contact-row">
+                    <span className="offer-contact-icon" aria-hidden="true">✉</span>
+                    <div><strong>Email</strong><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></div>
+                  </div>
+                )}
+                <div className="offer-contact-row">
+                  <span className="offer-contact-icon" aria-hidden="true">◷</span>
+                  <div><strong>Written offer</strong><span>Within 24 hours</span></div>
+                </div>
+                <div className="offer-contact-row">
+                  <span className="offer-contact-icon" aria-hidden="true">⌂</span>
+                  <div><strong>Service area</strong><span>Buying houses across Texas</span></div>
+                </div>
+                <div className="offer-contact-row">
+                  <span className="offer-contact-icon" aria-hidden="true">$</span>
+                  <div><strong>Fees</strong><span>No commissions. We pay closing costs.</span></div>
+                </div>
+              </div>
+            </div>
+            <div className="offer-panel">
+              <h3>Tell us about your situation</h3>
+              <div className="situation-options" role="group" aria-label="Your situation">
+                {SITUATION_OPTIONS.map((option) => (
+                  <button
+                    key={option}
+                    type="button"
+                    className={situation === option ? "situation-option selected" : "situation-option"}
+                    aria-pressed={situation === option}
+                    onClick={() => setSituation(option)}
+                  >
+                    {option}
+                  </button>
+                ))}
+              </div>
+              <a className="offer-continue" href="#offer">
+                Continue{situation ? `: ${situation}` : ""}
+              </a>
+              <p className="offer-note">Takes about 2 minutes. You decide if it works.</p>
+            </div>
           </div>
         </section>
       </main>
 
       <footer className="site-footer">
-        <div className="container footer-inner">
+        <div className="container footer-grid">
           <div className="footer-brand">
-            <span className="wordmark">
-              Kirby <span>House Buyers</span>
-            </span>
-            <p>We buy houses across Texas — any condition, any situation.</p>
-            {hasPhone && (
-              <p>
-                <a href={`tel:${PHONE_NUMBER.replace(/[^+\d]/g, "")}`}>{PHONE_NUMBER}</a>
-              </p>
-            )}
-            {hasEmail && (
-              <p>
-                <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
-              </p>
-            )}
+            <a className="footer-logo" href="#top" aria-label="Kirby House Buyers — home">
+              <span>Kirby</span><span>House</span><span>Buyers</span>
+            </a>
+            <p>Texas&rsquo;s straightforward cash home buyers, buying houses across Texas in any condition.</p>
           </div>
-          <nav className="footer-nav" aria-label="Footer">
+          <nav className="footer-column" aria-label="Services">
+            <h3>Services</h3>
+            <a href="#offer">Written cash offer</a>
+            <a href="#why-sell">Buy houses as-is</a>
+            <a href="#why-sell">Facing foreclosure</a>
+            <a href="#why-sell">Inherited houses</a>
+            <a href="#why-sell">Tenant-occupied houses</a>
+            <a href="#how-it-works">Fast closing</a>
+          </nav>
+          <nav className="footer-column" aria-label="Company">
+            <h3>Company</h3>
             <a href="#how-it-works">How it works</a>
             <a href="#why-sell">Why sell to us</a>
             <a href="#faq">FAQ</a>
-            <a href="#offer">Get my cash offer</a>
+            <a href="#get-offer">Get my cash offer</a>
           </nav>
+          <div className="footer-column">
+            <h3>Service Areas</h3>
+            <span>Houston</span>
+            <span>San Antonio</span>
+            <span>Dallas–Fort Worth</span>
+            <span>Austin</span>
+            <span>Across Texas</span>
+          </div>
+          <div className="footer-column">
+            <h3>Contact</h3>
+            {hasPhone && <a href={`tel:${PHONE_NUMBER.replace(/[^+\d]/g, "")}`}>{PHONE_NUMBER}</a>}
+            {hasEmail && <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>}
+            <a href="#offer">Get my cash offer</a>
+            <span>Written offer within 24 hours</span>
+            <span>No fees or commissions</span>
+          </div>
         </div>
         <div className="container footer-bottom">
-          <p>
-            © {year} {BRAND_NAME}. All rights reserved.
-          </p>
+          <p>© {year} {BRAND_NAME}. All rights reserved.</p>
         </div>
       </footer>
     </div>

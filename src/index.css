@@ -871,3 +871,41 @@ section {
     padding: 64px 0;
   }
 }
+
+/* ---------- Offer section (bottom, above footer) ---------- */
+.offer-section { background:#fff; padding:96px 0; }
+.offer-grid { display:grid; grid-template-columns:1fr 1.1fr; gap:64px; align-items:start; }
+.offer-copy h2 { font-size:2.6rem; text-transform:uppercase; letter-spacing:.01em; line-height:1.12; max-width:22rem; }
+.offer-intro { margin-top:24px; color:var(--text-muted); font-size:1.1rem; max-width:26rem; }
+.offer-contact-rows { margin-top:40px; }
+.offer-contact-row { display:flex; gap:20px; padding:22px 0; border-top:1px solid var(--border); align-items:flex-start; }
+.offer-contact-row:last-child { border-bottom:1px solid var(--border); }
+.offer-contact-icon { color:var(--accent); font-size:1.25rem; line-height:1.2; width:24px; text-align:center; }
+.offer-contact-row strong { display:block; }
+.offer-contact-row a, .offer-contact-row div span { color:var(--text-muted); }
+.offer-contact-row a { text-decoration:underline; text-underline-offset:3px; }
+.offer-panel { background:var(--bg-alt); padding:48px; }
+.offer-panel h3 { font-size:1.5rem; margin-bottom:32px; }
+.situation-options { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.situation-option { background:#fff; border:1px solid rgba(22,101,52,.45); padding:20px; text-align:left; cursor:pointer; color:var(--text); }
+.situation-option:hover { border-color:var(--accent); }
+.situation-option.selected { background:var(--accent-soft); border-color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent); font-weight:600; }
+.offer-continue { display:block; margin-top:32px; background:var(--accent-dark); color:#fff; text-align:center; text-decoration:none; padding:18px; font-weight:600; }
+.offer-continue:hover { background:var(--accent); }
+.offer-note { margin-top:14px; text-align:center; color:var(--text-muted); font-size:.9rem; }
+
+/* ---------- Footer (dark, bottom section) ---------- */
+.site-footer { background:var(--accent-dark); color:#fff; padding:80px 0 32px; border-top:none; }
+.footer-grid { display:grid; grid-template-columns:1.6fr 1fr 1fr 1fr 1.2fr; gap:48px; }
+.footer-logo { display:inline-flex; flex-direction:column; background:#fff; color:var(--accent-dark); text-decoration:none; font-weight:800; text-transform:uppercase; letter-spacing:.12em; line-height:1.15; padding:12px 14px; font-size:1.05rem; }
+.footer-brand p { margin-top:28px; color:rgba(255,255,255,.78); max-width:18rem; }
+.footer-column { display:flex; flex-direction:column; gap:18px; }
+.footer-column h3 { text-transform:uppercase; letter-spacing:.08em; font-size:.95rem; margin-bottom:8px; }
+.footer-column a, .footer-column span { color:rgba(255,255,255,.78); text-decoration:none; font-size:.98rem; }
+.footer-column a:hover { color:#fff; text-decoration:underline; text-underline-offset:3px; }
+.footer-bottom { margin-top:64px; padding-top:24px; border-top:1px solid rgba(255,255,255,.18); }
+.footer-bottom p { color:rgba(255,255,255,.65); font-size:.85rem; }
+@media (max-width:900px){
+ .offer-section{padding:64px 0}.offer-grid{grid-template-columns:1fr;gap:40px}.offer-copy h2{font-size:2rem}.offer-panel{padding:28px 20px}.situation-options{grid-template-columns:1fr}
+ .footer-grid{grid-template-columns:1fr 1fr;gap:36px}.footer-brand{grid-column:1/-1}
+}
