@@ -909,3 +909,31 @@ section {
  .offer-section{padding:64px 0}.offer-grid{grid-template-columns:1fr;gap:40px}.offer-copy h2{font-size:2rem}.offer-panel{padding:28px 20px}.situation-options{grid-template-columns:1fr}
  .footer-grid{grid-template-columns:1fr 1fr;gap:36px}.footer-brand{grid-column:1/-1}
 }
+
+/* Mobile layout, mirroring West Coast Deck's stacked mobile flow */
+@media (max-width:640px){
+  .container{padding:0 20px}
+  .offer-section{padding:56px 0 0}
+  .offer-grid{gap:36px}
+  .offer-copy h2{font-size:1.9rem;max-width:none}
+  .offer-intro{font-size:1rem;margin-top:16px}
+  .offer-contact-rows{margin-top:28px}
+  .offer-contact-row{padding:18px 0;gap:14px}
+  /* Panel goes edge-to-edge like a mobile form sheet */
+  .offer-panel{margin:0 -20px;padding:36px 20px 40px}
+  .offer-panel h3{font-size:1.3rem;margin-bottom:24px}
+  .situation-options{grid-template-columns:1fr 1fr;gap:10px}
+  .situation-option{padding:16px 14px;font-size:.92rem;line-height:1.35;min-height:56px}
+  .offer-continue{padding:16px;margin-top:24px}
+  .site-footer{padding:56px 0 28px}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:40px 28px}
+  .footer-brand{grid-column:1/-1}
+  .footer-brand p{margin-top:20px}
+  .footer-column{gap:14px}
+  .footer-column:last-child{grid-column:1/-1}
+  .footer-bottom{margin-top:44px}
+}
+@media (max-width:380px){
+  .situation-options{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+}
